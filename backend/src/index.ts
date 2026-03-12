@@ -15,7 +15,7 @@ const app = express();
 
 // Middlewares
 
-app.use(cors({origin:"http://localhost:5173", credentials: true}));
+app.use(cors({origin:"https://chat-bot-frontend-eosin.vercel.app", credentials: true}));
 app.use(express.json());
 app.use(cookieParser(process.env.COOKIE_SECRET))
 app.use(morgan("dev")); // for development
@@ -27,7 +27,7 @@ app.use("/api/chat/", chatRoutes);
 // Connections and Listeners
 mongoose
 	.connect(
-		`mongodb+srv://${process.env.MONGO_USER}:${process.env.MONGO_PASSWORD}@new-cluster.syllbdh.mongodb.net/ai-chat-bot`
+		`mongodb+srv://${process.env.MONGO_USER}:${process.env.MONGO_PASSWORD}@cluster0.dbxyyfu.mongodb.net/chatbot`
 	)
 	.then(() => {
 		app.listen(process.env.PORT || 5000);
