@@ -30,10 +30,10 @@ mongoose
 		`mongodb+srv://${process.env.MONGO_USER}:${process.env.MONGO_PASSWORD}@cluster0.dbxyyfu.mongodb.net/chatbot`
 	)
 	.then(() => {
-		app.listen(process.env.PORT || 5000);
+		app.listen(process.env.PORT || 8080);
 		console.log(
 			`Server started on port ${
-				process.env.PORT || 5000
+				process.env.PORT || 8080
 			} and Mongo DB is connected`
 		);
 	})
